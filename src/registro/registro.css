@@ -1,0 +1,30 @@
+.registro-pagina {
+  min-height: 100vh;
+  background: #f1f7ee;
+  color: var(--marca-primario-oscuro);
+}
+.registro-barra { max-width: 1440px; margin-inline: auto; padding: 28px clamp(20px, 5vw, 64px); }
+.registro-barra .marca { width: fit-content; }
+.registro-barra small { display: block; font-size: 11px; line-height: 1; font-weight: 400; }
+.registro-logo {
+  display: grid; place-items: center; flex: none; width: 40px; height: 40px;
+  border-radius: 10px; color: white; background: var(--marca-primario); font-size: 18px;
+}
+.registro-cuerpo { max-width: 800px; padding: 24px 20px 72px; margin-inline: auto; }
+.registro-encabezado { margin: 0 0 24px; padding-inline: 36px; }
+.registro-encabezado h1 { margin-bottom: 6px; font-size: clamp(24px, 3vw, 33px); }
+.registro-formulario, .registro-confirmacion { display: grid; gap: 22px; border-radius: 20px; padding: 40px 46px; }
+.registro-formulario h2 { font-size: 19px; text-transform: uppercase; }
+.registro-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; }
+.registro-campos .campo { color: var(--texto-fuerte); }
+.registro-acepto { display: flex; align-items: center; gap: 8px; color: var(--texto-medio); font-size: 14px; min-height: 34px; }
+.registro-acepto input { accent-color: var(--marca-primario); width: 18px; height: 18px; margin: 0; }
+.registro-error { color: var(--estado-error); }
+.registro-entrada { text-align: center; color: var(--texto-medio); }
+.registro-confirmacion { justify-items: center; text-align: center; }
+.registro-marca-exito { background: var(--marca-primario-suave); padding: 12px; border-radius: 50%; }
+@media (max-width: 600px) {
+  .registro-encabezado { padding-inline: 0; }
+  .registro-formulario, .registro-confirmacion { padding: 24px 20px; }
+  .registro-campos { grid-template-columns: 1fr; gap: 14px; }
+}
