@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada (404) | AgriMarket Colombia</title>
+  <link rel="stylesheet" href="estilos.css">
+  <style>
+    .error-container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      text-align: center;
+      font-family: sans-serif;
+    }
+    .error-img {
+      max-width: 100%;
+      height: auto;
+      width: 500px;
+      margin: 20px auto;
+      display: block;
+      border-radius: 12px;
+    }
+    .error-actions {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    .btn-404 {
+      display: inline-block;
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .btn-primary {
+      background-color: #2e7d32;
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: #1b5e20;
+    }
+    .btn-secondary {
+      background-color: #f5f5f5;
+      color: #333;
+      border: 1px solid #ccc;
+    }
+    .btn-secondary:hover {
+      background-color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="Navegación principal">
+      <a href="index.html"><strong>AgriMarket Colombia</strong></a>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="login.html">Ingresar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="error-container">
+      <img src="img/404-agrimarket.jpeg" alt="Campesino buscando una cosecha en campo - Error 404" class="error-img">
+
+      <h1>¡Ups! No encontramos lo que buscabas</h1>
+      <p style="color: #666; font-size: 1.1rem; max-width: 600px; margin: 10px auto;">
+        La página o el producto agrícola no está disponible, el enlace cambió o la dirección escrita tiene algún error.
+      </p>
+
+      <div class="error-actions">
+        <a href="index.html" class="btn-404 btn-primary">Volver al inicio</a>
+        <a href="catalogo.html" class="btn-404 btn-secondary">Explorar catálogo</a>
+      </div>
+    </div>
+  </main>
+
+  <footer style="text-align: center; margin-top: 50px; padding: 20px; color: #777; border-top: 1px solid #eee;">
+    <p>AgriMarket Colombia &copy; 2026 — Conectando productores y compradores del campo colombiano.</p>
+  </footer>
+</body>
+</html>
