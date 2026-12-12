@@ -56,4 +56,16 @@ describe('registro del productor', () => {
     render(<MemoryRouter initialEntries={['/registro?estado=validacion']}><Registro /></MemoryRouter>)
     expect(screen.getByLabelText('Correo electrónico')).toHaveAttribute('aria-invalid', 'true')
   })
+
+  it('ofrece acceso y panel cuando esos módulos están disponibles', () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/registro']}><Registro tieneAcceso tienePanel /></MemoryRouter>,
+    )
+    expect(screen.getByRole('link', { name: 'Inicia sesión' })).toHaveAttribute('href', '/login')
+    unmount()
+    render(
+      <MemoryRouter initialEntries={['/registro?estado=creada']}><Registro tieneAcceso tienePanel /></MemoryRouter>,
+    )
+    expect(screen.getByRole('link', { name: 'Ir a mi panel' })).toHaveAttribute('href', '/panel')
+  })
 })

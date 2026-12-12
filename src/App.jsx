@@ -11,8 +11,13 @@ import Gestion from './productor/Gestion.jsx'
 import Publicar from './productor/Publicar.jsx'
 import Solicitudes from './productor/Solicitudes.jsx'
 import Reportes from './productor/Reportes.jsx'
+import PantallaPendiente from './productor/PantallaPendiente.jsx'
 import Registro from './registro/Registro.jsx'
 import NoEncontrado from './compartido/NoEncontrado.jsx'
+
+function RegistroConAccesos() {
+  return <Registro tieneAcceso={InicioSesion !== PantallaPendiente} tienePanel={Panel !== PantallaPendiente} />
+}
 
 const paginas = [
   ['/', Inicio, 'Inicio'],
@@ -21,7 +26,7 @@ const paginas = [
   ['/solicitud/:id', Solicitud, 'Solicitar compra'],
   ['/mis-solicitudes', MisSolicitudes, 'Mis solicitudes'],
   ['/login', InicioSesion, 'Iniciar sesión'],
-  ['/registro', Registro, 'Registro de productor'],
+  ['/registro', RegistroConAccesos, 'Registro de productor'],
   ['/panel', Panel, 'Panel del productor'],
   ['/gestion', Gestion, 'Gestión de productos'],
   ['/publicar', Publicar, 'Publicar producto'],
@@ -55,7 +60,7 @@ function Pantalla({ Componente, titulo }) {
     if (ancla) ancla.scrollIntoView()
     else window.scrollTo(0, 0)
   }, [titulo, pathname, hash])
-  return <Componente />
+  return Componente === PantallaPendiente ? <PantallaPendiente titulo={titulo} /> : <Componente />
 }
 
 export default function App() {

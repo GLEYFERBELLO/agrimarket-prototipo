@@ -28,7 +28,7 @@ export function validarRegistro(datos) {
   return errores
 }
 
-export default function Registro() {
+export default function Registro({ tieneAcceso = false, tienePanel = false }) {
   const navegar = useNavigate()
   const [parametros] = useSearchParams()
   const completado = parametros.get('estado') === 'creada'
@@ -62,7 +62,9 @@ export default function Registro() {
             <span className="registro-marca-exito" aria-hidden="true">✓</span>
             <h1 className="titulo">Registro de demostración completado</h1>
             <p className="cuerpo-s t-medio">Completaste el formulario de demostración.</p>
-            <Link className="boton boton-primario" to="/catalogo">Explorar catálogo</Link>
+            {tienePanel
+              ? <Link className="boton boton-primario" to="/panel">Ir a mi panel</Link>
+              : <Link className="boton boton-primario" to="/catalogo">Explorar catálogo</Link>}
           </section>
         ) : (
           <>
@@ -93,7 +95,9 @@ export default function Registro() {
                 {errores.acepto && <p className="nota registro-error" id="ayuda-acepto" role="alert">{errores.acepto}</p>}
               </div>
               <button className="boton boton-primario boton-bloque" type="submit">Crear cuenta</button>
-              <p className="nota registro-entrada"><Link to="/">Volver al inicio</Link></p>
+              <p className="nota registro-entrada">
+                {tieneAcceso ? <>¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link></> : <Link to="/">Volver al inicio</Link>}
+              </p>
             </form>
           </>
         )}
