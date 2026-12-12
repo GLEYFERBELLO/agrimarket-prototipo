@@ -61,7 +61,7 @@ export default function Inicio() {
     </section>
 
     <section className="comprador-seguimiento" aria-labelledby="inicio-seguimiento">
-      <div><h2 className="subtitulo" id="inicio-seguimiento">¿Ya enviaste tu solicitud?</h2>
+      <div><h2 className="subtitulo" id="inicio-seguimiento">¿Ya guardaste tu solicitud?</h2>
         <p className="cuerpo-s">Consulta su estado sin crear una cuenta.</p>
       </div>
       <form className="comprador-buscar" onSubmit={(e) => enviarBusqueda(e, '/mis-solicitudes', 'codigo')}>

@@ -25,13 +25,13 @@ describe('registro del productor', () => {
     })
   })
 
-  it('enfoca el primer error y confirma la demo cuando el formulario es válido', async () => {
+  it('enfoca el primer error, confirma el registro y abre el catálogo', async () => {
     const usuario = userEvent.setup()
     render(
       <MemoryRouter initialEntries={['/registro']}>
         <Routes>
           <Route path="/registro" element={<Registro />} />
-          <Route path="/panel" element={<h1>Panel del productor</h1>} />
+          <Route path="/catalogo" element={<h1>Catálogo de productos</h1>} />
         </Routes>
       </MemoryRouter>,
     )
@@ -48,8 +48,8 @@ describe('registro del productor', () => {
     await usuario.click(screen.getByRole('button', { name: 'Crear cuenta' }))
     expect(screen.getByRole('heading', { name: 'Registro de demostración completado' })).toBeVisible()
     expect(localStorage.length).toBe(0)
-    await usuario.click(screen.getByRole('link', { name: 'Ir a mi panel' }))
-    expect(screen.getByRole('heading', { name: 'Panel del productor' })).toBeVisible()
+    await usuario.click(screen.getByRole('link', { name: 'Explorar catálogo' }))
+    expect(screen.getByRole('heading', { name: 'Catálogo de productos' })).toBeVisible()
   })
 
   it('reproduce la vista de validación del enlace anterior', () => {

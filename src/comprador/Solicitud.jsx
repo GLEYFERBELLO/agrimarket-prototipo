@@ -11,7 +11,7 @@ function FormularioSolicitud({ producto }) {
   const navegar = useNavigate();
   const total = Math.max(0, Number(cantidad) || 0) * producto.precio;
 
-  function enviar(evento) {
+  function guardar(evento) {
     evento.preventDefault();
     setError('');
     const formulario = evento.currentTarget;
@@ -35,7 +35,7 @@ function FormularioSolicitud({ producto }) {
     }
   }
 
-  return <form className="comprador-solicitud" onSubmit={enviar}>
+  return <form className="comprador-solicitud" onSubmit={guardar}>
     <div className="comprador-seccion">
       <section className="tarjeta comprador-seccion" aria-labelledby="titulo-cantidad">
         <h2 className="cuerpo-fuerte" id="titulo-cantidad">1. Cantidad</h2>
@@ -79,9 +79,9 @@ function FormularioSolicitud({ producto }) {
         <div><dt>Cantidad</dt><dd>{cantidad || '0'} {producto.unidad}</dd></div>
         <div className="cuerpo-fuerte"><dt>Total estimado</dt><dd><output htmlFor="cantidad">{moneda(total)}</output></dd></div>
       </dl>
-      <p className="aviso aviso-atencion cuerpo-s">Esta solicitud no tiene costo. El pago y la entrega se acuerdan con el productor.</p>
+      <p className="aviso aviso-atencion cuerpo-s">Guardar esta solicitud de prueba no tiene costo. Podrás consultarla en este navegador.</p>
       {error && <p className="comprador-error cuerpo-s" role="alert">{error}</p>}
-      <button className="boton boton-primario boton-bloque" type="submit">Enviar solicitud</button>
+      <button className="boton boton-primario boton-bloque" type="submit">Guardar solicitud</button>
     </section>
   </form>;
 }

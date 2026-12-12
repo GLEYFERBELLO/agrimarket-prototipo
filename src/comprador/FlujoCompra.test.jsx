@@ -33,13 +33,13 @@ it('muestra la unidad y total, valida el contacto y guarda la forma de entrega e
   await usuario.type(telefono, 'ABC123');
   await usuario.type(screen.getByLabelText(/barrio o ubicación/i), 'Centro');
   await usuario.click(screen.getByRole('radio', { name: 'Punto acordado con el productor' }));
-  await usuario.click(screen.getByRole('button', { name: 'Enviar solicitud' }));
+  await usuario.click(screen.getByRole('button', { name: 'Guardar solicitud' }));
   expect(screen.getByRole('alert')).toHaveTextContent('Escribe un teléfono de 10 dígitos.');
   expect(telefono).toHaveFocus();
   expect(leerSolicitudes()).toEqual([]);
   await usuario.clear(telefono);
   await usuario.type(telefono, '3000000000');
-  await usuario.click(screen.getByRole('button', { name: 'Enviar solicitud' }));
+  await usuario.click(screen.getByRole('button', { name: 'Guardar solicitud' }));
   expect(await screen.findByText(/solicitud guardada/i)).toBeInTheDocument();
   expect(leerSolicitudes()[0]).toMatchObject({ cantidad: 2, total: 17000, entrega: 'punto' });
 });
@@ -91,5 +91,5 @@ it('muestra un producto agotado sin ofrecer compra y bloquea la ruta de solicitu
   cerrar();
   abrir('/solicitud/mora-castilla');
   expect(screen.getByRole('heading', { name: 'Solicitud no disponible' })).toBeInTheDocument();
-  expect(screen.queryByRole('button', { name: 'Enviar solicitud' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Guardar solicitud' })).not.toBeInTheDocument();
 });

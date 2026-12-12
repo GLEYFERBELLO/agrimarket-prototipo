@@ -5,7 +5,7 @@ import { MarcoComprador, UsuarioDemo } from './comun';
 import { buscarSolicitudes, normalizarTelefono, telefonoValido } from './solicitudes';
 
 const estados = {
-  pendiente: { nombre: 'Pendiente', estilo: 'aviso', paso: 'Esperando respuesta del productor.' },
+  pendiente: { nombre: 'Pendiente', estilo: 'aviso', paso: 'Solicitud de demostración guardada en este navegador.' },
   aceptada: { nombre: 'Aceptada', estilo: 'exito', paso: 'Coordina el pago y la entrega con el productor.' },
   rechazada: { nombre: 'Rechazada', estilo: 'error', paso: 'Consulta otros productos en el catálogo.' },
 };

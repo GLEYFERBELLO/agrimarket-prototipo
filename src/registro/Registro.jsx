@@ -56,19 +56,19 @@ export default function Registro() {
           <span>AgriMarket<small>Mercado directo del campo</small></span>
         </Link>
       </header>
-      <main className="registro-cuerpo" id="contenido">
+      <main className="registro-cuerpo" id="contenido" tabIndex="-1">
         {completado ? (
           <section className="tarjeta registro-confirmacion">
             <span className="registro-marca-exito" aria-hidden="true">✓</span>
             <h1 className="titulo">Registro de demostración completado</h1>
-            <p className="cuerpo-s t-medio">Ya puedes recorrer el panel del productor.</p>
-            <Link className="boton boton-primario" to="/panel">Ir a mi panel</Link>
+            <p className="cuerpo-s t-medio">Completaste el formulario de demostración.</p>
+            <Link className="boton boton-primario" to="/catalogo">Explorar catálogo</Link>
           </section>
         ) : (
           <>
             <div className="registro-encabezado">
               <h1 className="titulo">Crea tu cuenta de productor</h1>
-              <p className="cuerpo-s t-medio">Completa tus datos para comenzar a ofrecer tus productos.</p>
+              <p className="cuerpo-s t-medio">Prueba el registro de productor con datos de ejemplo.</p>
             </div>
             <form className="tarjeta registro-formulario" noValidate onSubmit={registrar}>
               <h2 className="subtitulo">Información del productor</h2>
@@ -93,7 +93,7 @@ export default function Registro() {
                 {errores.acepto && <p className="nota registro-error" id="ayuda-acepto" role="alert">{errores.acepto}</p>}
               </div>
               <button className="boton boton-primario boton-bloque" type="submit">Crear cuenta</button>
-              <p className="nota registro-entrada">¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link></p>
+              <p className="nota registro-entrada"><Link to="/">Volver al inicio</Link></p>
             </form>
           </>
         )}
