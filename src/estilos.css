@@ -1,23 +1,18 @@
-/* ============================================================
-   AgriMarket — hoja de estilos
-   Los tokens de esta seccion son los mismos de la coleccion de
-   variables del archivo de Figma, con el mismo nombre.
-   ============================================================ */
 :root {
-  /* Marca */
+
   --marca-primario: #1B7F3B;
   --marca-primario-oscuro: #14532D;
   --marca-primario-suave: #E8F5EC;
-  /* Texto */
+
   --texto-fuerte: #0F172A;
   --texto-medio: #475569;
   --texto-suave: #94A3B8;
   --texto-inverso: #FFFFFF;
-  /* Superficie */
+
   --superficie-fondo: #F8FAFC;
   --superficie-base: #FFFFFF;
   --superficie-borde: #E2E8F0;
-  /* Estado */
+
   --estado-exito: #15803D;
   --estado-exito-suave: #DCFCE7;
   --estado-error: #B91C1C;
@@ -25,7 +20,7 @@
   --estado-aviso: #B45309;
   --estado-aviso-suave: #FEF3C7;
   --estado-info: #1D4ED8;
-  /* Radios y espaciado */
+
   --r-sm: 8px; --r-md: 10px; --r-lg: 12px; --r-xl: 16px; --r-full: 999px;
   --e-1: 4px; --e-2: 8px; --e-3: 12px; --e-4: 16px; --e-5: 24px; --e-6: 32px; --e-7: 48px;
 }
@@ -34,7 +29,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: 'Inter Variable', Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
   font-size: 16px; line-height: 1.5;
   color: var(--texto-fuerte);
   background: var(--superficie-fondo);
@@ -44,7 +39,6 @@ a { color: var(--marca-primario); text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 3px solid var(--marca-primario); outline-offset: 2px; }
 
-/* Escala tipografica (equivale a los estilos de texto de Figma) */
 .display { font-size: 32px; line-height: 40px; font-weight: 700; margin: 0; }
 .titulo  { font-size: 24px; line-height: 32px; font-weight: 700; margin: 0; }
 .subtitulo { font-size: 20px; line-height: 28px; font-weight: 600; margin: 0; }
@@ -57,14 +51,12 @@ a:hover { text-decoration: underline; }
 .t-suave { color: var(--texto-suave); }
 .t-marca { color: var(--marca-primario-oscuro); }
 
-/* Accesibilidad: salto al contenido */
 .saltar {
   position: absolute; left: -9999px; top: 0; background: var(--marca-primario);
   color: #fff; padding: 12px 16px; border-radius: 0 0 var(--r-md) 0; z-index: 50;
 }
 .saltar:focus { left: 0; }
 
-/* Barra superior */
 .barra {
   display: flex; align-items: center; justify-content: space-between; gap: var(--e-4);
   padding: 16px 20px; background: var(--superficie-base);
@@ -76,11 +68,9 @@ a:hover { text-decoration: underline; }
 .logo { width: 28px; height: 28px; border-radius: var(--r-sm); background: var(--marca-primario); flex: none; }
 .volver { font-size: 20px; line-height: 1; color: var(--texto-fuerte); }
 
-/* Contenedores */
 .movil { max-width: 420px; margin: 0 auto; padding: 20px; display: grid; gap: var(--e-4); }
 .ancho { max-width: 1180px; margin: 0 auto; padding: 32px 24px; display: grid; gap: var(--e-5); }
 
-/* Tarjetas */
 .tarjeta {
   background: var(--superficie-base); border: 1px solid var(--superficie-borde);
   border-radius: var(--r-lg); padding: 16px;
@@ -89,14 +79,12 @@ a:hover { text-decoration: underline; }
 .miniatura { width: 64px; height: 64px; border-radius: var(--r-md); background: var(--marca-primario-suave); flex: none; }
 .foto-grande { width: 100%; height: 200px; border-radius: var(--r-md); background: var(--marca-primario-suave); }
 
-/* Insignias */
 .insignia { display: inline-block; padding: 4px 10px; border-radius: var(--r-full); font-size: 12px; line-height: 16px; }
 .insignia-exito { background: var(--estado-exito-suave); color: var(--estado-exito); }
 .insignia-aviso { background: var(--estado-aviso-suave); color: var(--estado-aviso); }
 .insignia-error { background: var(--estado-error-suave); color: var(--estado-error); }
 .insignia-neutra { background: var(--superficie-borde); color: var(--texto-medio); }
 
-/* Botones: 48 px de alto minimo para area tactil */
 .boton {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--e-2);
   min-height: 48px; padding: 14px 24px; border-radius: var(--r-md);
@@ -109,7 +97,6 @@ a:hover { text-decoration: underline; }
 .boton-secundario:hover { background: var(--superficie-fondo); text-decoration: none; }
 .boton-bloque { width: 100%; }
 
-/* Formularios */
 .campo { display: grid; gap: 6px; }
 .campo > label { font-size: 14px; font-weight: 500; }
 .obligatorio { color: var(--estado-error); }
@@ -126,7 +113,6 @@ a:hover { text-decoration: underline; }
 .campo.exito input { border-color: var(--estado-exito); border-width: 2px; padding: 12px 15px; }
 .campo.exito .ayuda { color: var(--estado-exito); }
 
-/* Chips de filtro */
 .chips { display: flex; flex-wrap: wrap; gap: var(--e-2); padding: 0; margin: 0; list-style: none; }
 .chip {
   display: inline-block; padding: 8px 14px; border-radius: var(--r-full);
@@ -135,13 +121,11 @@ a:hover { text-decoration: underline; }
 }
 .chip[aria-current="true"], .chip.activo { background: var(--marca-primario); color: var(--texto-inverso); border-color: var(--marca-primario); }
 
-/* Avisos */
 .aviso { padding: 14px 16px; border-radius: var(--r-md); }
 .aviso-marca { background: var(--marca-primario-suave); color: var(--marca-primario-oscuro); }
 .aviso-exito { background: var(--estado-exito-suave); color: var(--estado-exito); }
 .aviso-atencion { background: var(--estado-aviso-suave); color: var(--estado-aviso); }
 
-/* Pestanas */
 .pestanas { display: flex; gap: 0; list-style: none; margin: 0 0 8px; padding: 0; }
 .pestanas a {
   display: block; padding: 10px 4px 12px; text-align: center;
@@ -151,7 +135,6 @@ a:hover { text-decoration: underline; }
 .pestanas a[aria-current="page"] { color: var(--texto-fuerte); border-bottom: 3px solid var(--marca-primario); }
 .pestanas a:hover { text-decoration: none; }
 
-/* Panel del productor */
 .panel { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
 .lateral { background: var(--superficie-base); border-right: 1px solid var(--superficie-borde); padding: 24px 16px; }
 .lateral ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 4px; }
@@ -181,7 +164,6 @@ thead th { background: var(--superficie-fondo); border-top: 0; font-size: 14px; 
 .dato { padding: 12px 16px; border-radius: var(--r-md); background: var(--superficie-fondo); }
 .entre { display: flex; align-items: center; justify-content: space-between; gap: var(--e-4); flex-wrap: wrap; }
 
-/* Acceso (registro / inicio de sesion) */
 .acceso { display: grid; grid-template-columns: 400px 468px; gap: var(--e-5); align-items: start;
           background: var(--superficie-base); border: 1px solid var(--superficie-borde);
           border-radius: var(--r-xl); padding: 16px; margin: 40px auto; max-width: 932px; }
@@ -205,11 +187,9 @@ thead th { background: var(--superficie-fondo); border-top: 0; font-size: 14px; 
   .fila-acciones { justify-content: flex-start; padding-top: 8px; }
 }
 
-/* ---------- Barra de herramientas ---------- */
 .herramientas { display: flex; gap: var(--e-3); align-items: center; flex-wrap: wrap; }
 .herramientas .campo { flex: 1; min-width: 220px; }
 
-/* ---------- Dialogo de edicion ---------- */
 .dialogo {
   border: 1px solid var(--superficie-borde); border-radius: var(--r-xl);
   background: var(--superficie-base); padding: 24px; max-width: 560px; width: 100%;
@@ -218,7 +198,6 @@ thead th { background: var(--superficie-fondo); border-top: 0; font-size: 14px; 
 .dialogo header { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--e-4); margin-bottom: var(--e-4); }
 .capa { background: rgba(15,23,42,.06); padding: 24px; border-radius: var(--r-xl); display: grid; justify-items: center; }
 
-/* ---------- Grafico de barras ---------- */
 .grafico { display: flex; align-items: flex-end; gap: var(--e-3); height: 200px; padding-top: var(--e-4); }
 .grafico .col { flex: 1; display: grid; grid-template-rows: 1fr auto auto; gap: 6px; justify-items: center; height: 100%; }
 .grafico .barra { width: 100%; max-width: 56px; background: var(--marca-primario); border-radius: var(--r-sm) var(--r-sm) 0 0; align-self: end; }
@@ -226,7 +205,6 @@ thead th { background: var(--superficie-fondo); border-top: 0; font-size: 14px; 
 .grafico .val { font-size: 12px; font-weight: 600; }
 .grafico .eje { font-size: 12px; color: var(--texto-medio); }
 
-/* ---------- Barra de proporcion ---------- */
 .proporcion { display: flex; height: 16px; border-radius: var(--r-full); overflow: hidden; background: var(--superficie-borde); }
 .proporcion span { display: block; height: 100%; }
 .leyenda { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
@@ -236,11 +214,6 @@ thead th { background: var(--superficie-fondo); border-top: 0; font-size: 14px; 
 .dos-columnas { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--e-5); align-items: start; }
 @media (max-width: 960px) { .dos-columnas { grid-template-columns: 1fr; } .grafico { height: 160px; } }
 
-/* ============================================================
-   UIKit: bloques, iconos y barras de navegacion
-   ============================================================ */
-
-/* ---------- Iconos ---------- */
 .icono { width: 24px; height: 24px; flex: none; stroke: currentColor; fill: none;
   stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; display: block; }
 .icono-s { width: 20px; height: 20px; }
@@ -250,7 +223,6 @@ thead th { background: var(--superficie-fondo); border-top: 0; font-size: 14px; 
   background: var(--superficie-base); color: var(--texto-fuerte); text-align: center; }
 .rejilla-iconos { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: var(--e-3); }
 
-/* ---------- Barra de navegacion inferior (movil) ---------- */
 .nav-inferior { display: flex; background: var(--superficie-base);
   border-top: 1px solid var(--superficie-borde); padding: 6px 4px; }
 .nav-inferior a { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 8px 4px;
@@ -258,13 +230,11 @@ thead th { background: var(--superficie-fondo); border-top: 0; font-size: 14px; 
 .nav-inferior a:hover { text-decoration: none; background: var(--superficie-fondo); }
 .nav-inferior a[aria-current="page"] { color: var(--marca-primario-oscuro); font-weight: 600; }
 
-/* ---------- Barra superior con enlaces (escritorio) ---------- */
 .barra-enlaces { display: flex; align-items: center; gap: var(--e-5); }
 .barra-enlaces a { color: var(--texto-medio); font-size: 15px; padding: 8px 0; }
 .barra-enlaces a[aria-current="page"] { color: var(--texto-fuerte); font-weight: 600;
   box-shadow: inset 0 -3px 0 var(--marca-primario); }
 
-/* ---------- Estructura de la pagina del UIKit ---------- */
 .uk-bloque { border-top: 3px solid var(--marca-primario); padding-top: var(--e-4); margin-top: var(--e-7); }
 .uk-bloque > header { display: grid; gap: 4px; margin-bottom: var(--e-5); }
 .uk-numero { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
@@ -275,14 +245,12 @@ thead th { background: var(--superficie-fondo); border-top: 0; font-size: 14px; 
 .uk-muestra { display: flex; flex-wrap: wrap; gap: var(--e-3); align-items: flex-start; }
 .uk-pie { font-size: 12px; line-height: 16px; color: var(--texto-medio); margin: 0; }
 
-/* Muestras de color */
 .rejilla-color { display: grid; grid-template-columns: repeat(auto-fill, minmax(172px, 1fr)); gap: var(--e-3); }
 .swatch { border: 1px solid var(--superficie-borde); border-radius: var(--r-md); overflow: hidden; background: var(--superficie-base); }
 .swatch .muestra { height: 64px; }
 .swatch .datos-color { padding: 10px 12px; display: grid; gap: 2px; }
 .swatch code { font-size: 12px; color: var(--texto-medio); font-family: ui-monospace, Consolas, monospace; }
 
-/* Muestras de espaciado y radio */
 .escala { display: grid; gap: 10px; }
 .escala .linea { display: flex; align-items: center; gap: var(--e-3); font-size: 13px; }
 .escala .marca-esp { background: var(--marca-primario); height: 16px; border-radius: 3px; flex: none; }
@@ -290,7 +258,6 @@ thead th { background: var(--superficie-fondo); border-top: 0; font-size: 14px; 
 .radios .caja-radio { width: 92px; height: 72px; background: var(--marca-primario-suave);
   border: 1px solid var(--marca-primario); display: grid; place-items: center; font-size: 12px; color: var(--marca-primario-oscuro); }
 
-/* Tabla de la escala tipografica */
 .tipos { display: grid; gap: var(--e-4); }
 .tipos .fila-tipo { display: grid; grid-template-columns: 180px 1fr; gap: var(--e-4); align-items: baseline;
   padding-bottom: var(--e-3); border-bottom: 1px solid var(--superficie-borde); }
