@@ -1,0 +1,70 @@
+.no-encontrado__barra {
+  flex-wrap: wrap;
+}
+
+.no-encontrado__barra ul,
+.no-encontrado__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.no-encontrado__barra ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.no-encontrado__contenido {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.no-encontrado__ilustracion {
+  width: 500px;
+  height: auto;
+  margin: 20px auto;
+  border-radius: 12px;
+}
+
+.no-encontrado__contenido h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.25;
+}
+
+.no-encontrado__explicacion {
+  max-width: 600px;
+  margin: 10px auto;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.no-encontrado__acciones {
+  margin-top: 25px;
+}
+
+.no-encontrado__principal {
+  background-color: #2e7d32;
+  color: #fff;
+}
+
+.no-encontrado__principal:hover {
+  background-color: #1b5e20;
+  text-decoration: none;
+}
+
+.no-encontrado__pie {
+  border-top: 1px solid var(--superficie-borde);
+  margin-top: 50px;
+  padding: 20px;
+  text-align: center;
+  color: var(--texto-medio);
+}
+
+.no-encontrado__pie p {
+  margin: 0;
+}
